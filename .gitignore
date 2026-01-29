@@ -1,0 +1,9 @@
+paper_files
+data/3DLNews2-main
+data/3DLNews2
+data/datasets
+01_CCR2021.1_CHAN.pdf
+.DS_Store
+src/__pycache__
+data/.DS_Store
+data/final_df.csv
