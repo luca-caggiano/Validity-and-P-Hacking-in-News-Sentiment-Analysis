@@ -1,12 +1,16 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=21975456&assignment_repo_type=AssignmentRepo)
-## replication-study-4_best_practices
 
-A Python replication study of Chan et al., 2021, Computational Communication Research, 3(1), DOI: [10.5117/CCR2021.1.001.CHAN](https://doi.org/10.5117/CCR2021.1.001.CHAN).
+## Objective
+This is a project I developed as part of the course "Coding for Computational Social Science" I followed during my Master's Degree. The lectures introduced Python and SQL, while the assignment consisted of replicating some parts of the following study:
+- Chan, C. et al. (2021). Four best practices for measuring news sentiment using ‘off-the-shelf’ dictionaries: a large-scale p-hacking experiment. Computational Communication Research, 3(1), 1–27. https://doi.org/10.5117/ccr2021.1.001.chan.
+
+The authors conduct a large-scale p-hacking experiment to evaluate the validity of 37 dictionary-based sentiment scores applied to a massive news dataset. The study shows that many unadjusted sentiment scores unintentionally end up measuring article length rather than actual text emotions.
 
 # Structure of the repo
 Two main files have been employed to carry out the replication: 
 - `main.ipynb` consists of the main code, and includes notes and comments to make the reasoning behind it clearer.
 - `my_functions.py` includes the functions created and used in `main.ipynb`. I preferred moving and/or writing them in a separate file to avoid making the main code too confusing and dispersive. This file contains the functions originally developed in `baseline_notebook.ipynb` and two other functions I created to get a score from the lexicons and to create some scatterplots.
+**
+Code Attribution Note**: The functions used to parse and transform the sentiment dictionaries into  pandas DataFrames were provided by the course instructor as a project baseline. All subsequent functions and analysis workflows were implemented independently. Specifically, these functions are, `load_afinn/bing/nrc_lexicon`, `load_lexicon`, `analyse_afinn/bing/nrc`, `score_phrase`.
 
 `test_paper_files.ipynb` was used to initially check some of the original files used in the paper, which I extracted from the relative repository. In the end, I ended up using only `president_approval.RDS` I had to convert in `.csv` through RStudio.
 
@@ -43,7 +47,7 @@ In the second part, I carried out the replication:
       - Regarding the duplicates, this took some time, since I had to identify patterns in order to avoid removing meaningful contents. For example, I discovered that cells not representing real articles but web scraping errors, or just intros to articles too short to be useful for the analysis, were likely to be too short, too long, or to begin with the same words. I had to create some visualization to figure out anomalies in the distribution of variables.
 4. Then I visualized some data features, like the proportion between different media types and the two sources, Google and Twitter.
 5. After data cleaning and exploration, I started the real analysis/replication.
-        - I again compared the average scores to see if lexicons behavior changed.
+     - I again compared the average scores to see if lexicons behavior changed.
       - I computed the correlation matrices as in the paper.
       - I analyzed the correlation between scores and articles length, and implemented score normalization as recommended by the authors to see its consequences.
       - Finally, I tried an easier version of the time series analysis. This was the most complex part in the paper, indeed I couldn't convincingly replicate it because it required knowledge of techniques like the Granger Causality Test. 
